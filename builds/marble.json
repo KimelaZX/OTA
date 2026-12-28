@@ -1,3 +1,24 @@
 {
-  "response": []
+  "response": [
+    {
+      "maintainer": "Joey",
+      "currently_maintained": true,
+      "oem": "Xiaomi",
+      "device": "Poco F5 / Redmi Note 12 Turbo",
+      "filename": "Synkaeon-17.0-20261228-marble-1.0-Official.zip",
+      "download": "https://pixeldrain.com/api/file/6jRp3Pwm?download",
+      "timestamp": 1798468804,
+      "md5": "45da95cd50847c671330a00f4d2e25cd",
+      "sha256": "f6f6cc52901638bd9f94c0a13e766daee50499a48900b183f08d9528bb8b3731",
+      "size": 3393181810,
+      "version": "1.0",
+      "buildtype": "user",
+      "forum": "",
+      "firmware": "https://xmfirmwareupdater.com/firmware/marble",
+      "paypal": "https://linktr.ee/joeyhuab",
+      "github": "joeyhuab",
+      "initial_installation_images": [],
+      "extra_images": []
+    }
+  ]
 }
