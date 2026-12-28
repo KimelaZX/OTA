@@ -1,0 +1,33 @@
+name: Announce new builds on Telegram
+
+on:
+  push:
+    branches: [cnb, cnb-vanilla]
+    paths: ['builds/*.json']
+  workflow_dispatch:
+    inputs:
+      device:
+        description: Codename to send a test post for
+        required: true
+        default: marble
+
+permissions:
+  contents: read
+
+jobs:
+  announce:
+    runs-on: ubuntu-latest
+    env:
+      TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+      TELEGRAM_CHAT: ${{ vars.TELEGRAM_CHAT }}
+      BEFORE: ${{ github.event.before }}
+      DEVICE: ${{ inputs.device }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: sudo apt-get update -q && sudo apt-get install -yq librsvg2-bin fonts-inter python3-pil
+      - if: github.event_name == 'push'
+        run: /usr/bin/python3 .github/announce.py
+      - if: github.event_name == 'workflow_dispatch'
+        run: /usr/bin/python3 .github/announce.py --test "builds/$DEVICE.json"
