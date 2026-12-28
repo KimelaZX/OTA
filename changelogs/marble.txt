@@ -13,5 +13,8 @@ Highlights:
 Notes:
 ==============================
 - Coming from another ROM: back up your files, then format data.
+- Includes HyperOS 3 Global firmware (OS3.0.4.0.VMRMIXM).
+- Google Apps are included, do not flash GApps.
+- Auto brightness might still be wonky on the 6.6 kernel.
 - Hotspot uses one band at a time for now.
 - Report bugs with a log in https://t.me/SynkaeonChat
