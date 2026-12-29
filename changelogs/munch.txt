@@ -1,0 +1,33 @@
+**Highlights**
+• Now 64-bit only: apps that only ship 32-bit code are no longer supported
+• Moved to the RE404-based kernel, built with Clang r596125
+• Rebuilt XiaomiParts with a new interface and more controls
+
+**XiaomiParts**
+• New Kernel Manager to monitor and tune CPU, GPU and memory
+• New charging limit, FPS overlay, per-app resolution and double tap to wake toggle
+• Bypass charging, charging speed, per-app touch settings, AI Master Picture Engine, display saturation and power-off alarm carried over
+• Existing color calibration, touch polling, thermal and charging settings are kept
+• Some options only appear if the kernel supports them
+
+**Audio**
+• Switched to the 64-bit audio HAL, including Bluetooth audio and SoundTrigger
+• Fixed Dolby volume leveling, which kept changing the gain at lower volumes
+• Equalizer and visualizer support for offloaded audio on the 64-bit HAL
+
+**Media & Connectivity**
+• Removed legacy OMX codecs in favor of Codec2
+• Screen recording now uses the AIDL input surface
+• Replaced Qualcomm Wi-Fi Display with the AOSP implementation for wireless casting
+• Fixed Secure NFC support
+
+**System**
+• GMS builds now use EROFS for system, system_ext and product
+• Standalone munch device tree, with the shared sm8250 code merged in and leftovers for tablets, A-only devices and under-display fingerprint sensors removed
+
+**Credits**
+• Rimaki for the original XiaomiParts app and 64-bit work, plus everyone whose commits are included in this release
+
+**Mirror**
+• GDrive: https://drive.google.com/uc?id=19alJZIJwfea7i-ZK6cBqBcIQutE5dho4&export=download
+• PixelDrain: https://pixeldrain.com/api/file/SyEAvGTg?download

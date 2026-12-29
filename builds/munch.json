@@ -1,0 +1,14 @@
+{
+  "response": [
+    {
+      "filename": "Synkaeon-17.0-20261229-munch-1.0-Official.zip",
+      "download": "https://pixeldrain.com/api/file/SyEAvGTg?download",
+      "timestamp": 1798530867,
+      "md5": "dea9f6f7ee1d05e645f5aec171ae0092",
+      "sha256": "155f9a7cc6edc6809e12783339781a202c6b2a4ba1bc2f56278def94e6c81133",
+      "size": 3460724106,
+      "version": "1.0",
+      "buildtype": "userdebug"
+    }
+  ]
+}
