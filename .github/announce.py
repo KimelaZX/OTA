@@ -20,6 +20,17 @@ def load(text):
     return (json.loads(text).get("response") or [None])[0]
 
 
+def with_device(b, codename):
+    """Adds the maintainer and device details, which both branches read from cnb."""
+    try:
+        device = load(git("show", f"origin/cnb:devices/{codename}.json"))
+    except subprocess.CalledProcessError:
+        device = None
+    if not device:
+        sys.exit(f"Add devices/{codename}.json to the cnb branch first")
+    return {**b, **device}
+
+
 def banner(b, codename):
     """Draws the logo, the device picture and its name."""
     logo = urllib.request.urlopen(LOGO, timeout=30).read().decode()
@@ -52,6 +63,7 @@ def banner(b, codename):
 
 def announce(path, b, branch, test):
     codename = os.path.basename(path)[:-5]
+    b = with_device(b, codename)
     e = lambda key: html.escape(str(b.get(key) or ""))
     link = lambda key: b[key] if str(b.get(key) or "").startswith("http") else None
     android = (re.search(r"-(\d+)(\.\d+)?-", b["filename"]) or [0, ""])[1]
@@ -109,8 +121,11 @@ def main():
             old = load(git("show", f"{before}:{path}"))
         except subprocess.CalledProcessError:
             old = None
-        # Only a newer build counts, not an edited maintainer or link.
-        if new and int(new["timestamp"]) > int((old or {}).get("timestamp") or 0):
+        old = old or {}
+        if new and not new.get("download"):
+            print("No download link yet in", path)
+        # Only a newer build counts, or one that just got its download link.
+        elif new and (int(new["timestamp"]) > int(old.get("timestamp") or 0) or not old.get("download")):
             announce(path, new, branch, False)
         else:
             print("No new build in", path)
